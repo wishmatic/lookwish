@@ -61,7 +61,7 @@ func NewScrapeCommand(deps cli.Deps) *cobra.Command {
 		&opts.stealth,
 		"stealth",
 		false,
-		"route through a stealth proxy at 5x the per-URL charge",
+		"route through a stealth proxy at 5x ($0.0075 vs $0.0015) per URL; reserves $0.375 up front, refunded after",
 	)
 	flags.StringArrayVar(
 		&opts.formats,

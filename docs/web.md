@@ -33,7 +33,8 @@ Without `--firecrawl`, scrapes 1 to 5 URLs through `POST /api/scrape-urls` with 
 
 - `--provider` (string, default `auto`): `auto` or `linkup`. `auto` routes between the crawler and
   Linkup.
-- `--stealth` (bool): route through a stealth proxy at 5x the per-URL charge.
+- `--stealth` (bool): route through a stealth proxy; $0.0075 per successfully scraped URL instead of
+  $0.0015 (5x). NanoGPT reserves $0.375 per URL up front and refunds the unused part.
 - `--json`: print one JSON object with each result and the upstream summary.
 
 With `--firecrawl`, scrapes exactly one URL through `POST /api/v1/firecrawl` and prints the Firecrawl
