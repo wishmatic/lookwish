@@ -11,8 +11,18 @@ const (
 	// ProviderAuto lets NanoGPT route between the crawler and Linkup.
 	ProviderAuto = "auto"
 
+	// ProviderLinkup reads pages with Linkup instead of the default crawler.
+	ProviderLinkup = "linkup"
+
 	MaxScrapeURLs = 5
 )
+
+// ScrapeProviders are the providers POST /api/scrape-urls accepts. Firecrawl is reached through
+// the Firecrawl endpoint rather than a provider name.
+var ScrapeProviders = []string{
+	ProviderAuto,
+	ProviderLinkup,
+}
 
 type ScrapeRequest struct {
 	URLs        []string `json:"urls"`

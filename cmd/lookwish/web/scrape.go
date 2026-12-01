@@ -55,7 +55,7 @@ func NewScrapeCommand(deps cli.Deps) *cobra.Command {
 		&opts.provider,
 		"provider",
 		"",
-		"auto or linkup; auto routes between the crawler and Linkup",
+		"auto or linkup; linkup does not support stealth mode",
 	)
 	flags.BoolVar(
 		&opts.stealth,

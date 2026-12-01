@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/wishmatic/lookwish/internal/cli"
+	"github.com/wishmatic/lookwish/internal/nanogpt"
 	"github.com/wishmatic/lookwish/internal/testutil"
 )
 
@@ -171,6 +172,19 @@ func TestNewScrapeCommand(t *testing.T) {
 		)
 		if err == nil || !strings.Contains(err.Error(), "1 to 5") {
 			t.Errorf("Execute() error = %v, want the URL cap named", err)
+		}
+	})
+
+	t.Run("help lists every provider", func(t *testing.T) {
+		out, _, err := runCommand(t, NewScrapeCommand, cli.Deps{}, "--help")
+		if err != nil {
+			t.Fatalf("Execute() error: %v", err)
+		}
+
+		for _, provider := range nanogpt.ScrapeProviders {
+			if !strings.Contains(out, provider) {
+				t.Errorf("help output does not mention provider %q:\n%s", provider, out)
+			}
 		}
 	})
 }

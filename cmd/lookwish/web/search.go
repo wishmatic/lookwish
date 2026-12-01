@@ -66,7 +66,13 @@ func NewSearchCommand(deps cli.Deps) *cobra.Command {
 	}
 
 	flags := cmd.Flags()
-	flags.StringVar(&opts.provider, "provider", "", "provider to use, such as linkup or exa")
+	flags.StringVar(
+		&opts.provider,
+		"provider",
+		"",
+		"search provider: "+strings.Join(nanogpt.SearchProviders, ", ")+
+			"; defaults to "+nanogpt.SearchProviderDefault,
+	)
 	flags.StringVar(&opts.depth, "depth", "", "search depth, standard unless deepened")
 	flags.StringVar(
 		&opts.outputType,

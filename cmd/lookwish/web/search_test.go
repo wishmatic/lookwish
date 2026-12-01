@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/wishmatic/lookwish/internal/cli"
+	"github.com/wishmatic/lookwish/internal/nanogpt"
 	"github.com/wishmatic/lookwish/internal/testutil"
 )
 
@@ -93,6 +94,19 @@ func TestNewSearchCommand(t *testing.T) {
 		_, _, err := runCommand(t, NewSearchCommand, cli.Deps{}, " ")
 		if err == nil || !strings.Contains(err.Error(), "empty") {
 			t.Errorf("Execute() error = %v, want the blank query rejected", err)
+		}
+	})
+
+	t.Run("help lists every provider", func(t *testing.T) {
+		out, _, err := runCommand(t, NewSearchCommand, cli.Deps{}, "--help")
+		if err != nil {
+			t.Fatalf("Execute() error: %v", err)
+		}
+
+		for _, provider := range nanogpt.SearchProviders {
+			if !strings.Contains(out, provider) {
+				t.Errorf("help output does not mention provider %q:\n%s", provider, out)
+			}
 		}
 	})
 }

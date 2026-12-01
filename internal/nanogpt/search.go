@@ -9,7 +9,23 @@ const (
 	// asked for and the resolved values in the response can be compared against them.
 	DepthDefault      = "standard"
 	OutputTypeDefault = "searchResults"
+
+	// SearchProviderDefault is what NanoGPT uses when a request does not name a provider.
+	SearchProviderDefault = "linkup"
 )
+
+// SearchProviders are the providers POST /api/web accepts, in NanoGPT's documented order.
+var SearchProviders = []string{
+	SearchProviderDefault,
+	"tavily",
+	"exa",
+	"kagi",
+	"perplexity",
+	"valyu",
+	"brave",
+	"sofya",
+	"firecrawl",
+}
 
 type SearchRequest struct {
 	Query      string `json:"query"`

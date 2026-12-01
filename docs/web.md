@@ -9,10 +9,11 @@ snake-case object; without it the commands print readable text.
 lookwish web search "go generics" --provider exa
 ```
 
-Sends the query to NanoGPT's search endpoint (`POST /api/web`). NanoGPT chooses a provider when
+Sends the query to NanoGPT's search endpoint (`POST /api/web`). NanoGPT uses `linkup` when
 `--provider` is unset.
 
-- `--provider` (string): such as `linkup`, `exa`, or `tavily`.
+- `--provider` (string): `linkup` (default), `tavily`, `exa`, `kagi`, `perplexity`, `valyu`,
+  `brave`, `sofya`, or `firecrawl`.
 - `--depth` (string, default `standard`): search depth.
 - `--output-type` (string, default `searchResults`): `searchResults`, `sourcedAnswer`, or
   `structured`.
@@ -30,7 +31,8 @@ lookwish web scrape --firecrawl https://example.com --format markdown
 
 Without `--firecrawl`, scrapes 1 to 5 URLs through `POST /api/scrape-urls` with NanoGPT's routing.
 
-- `--provider` (string, default `auto`): `auto` routes between the crawler and Linkup.
+- `--provider` (string, default `auto`): `auto` or `linkup`. `auto` routes between the crawler and
+  Linkup.
 - `--stealth` (bool): route through a stealth proxy at 5x the per-URL charge.
 - `--json`: print one JSON object with each result and the upstream summary.
 
